@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use masters-scout in your work or build on it, please cite it and the project it is based on, and keep the licence notice."
+title: "masters-scout: a local, human-in-the-loop scout for master's programmes"
+type: software
+authors:
+  - name: "masters-scout contributors"
+license: MIT
+keywords:
+  - masters
+  - graduate admissions
+  - statement of purpose
+  - scholarships
+  - europe
+  - claude code
+references:
+  - type: software
+    title: "phd-hunter: a local, human-in-the-loop PhD hunter for Europe"
+    authors:
+      - name: "RoyIshan and phd-hunter contributors"
+    repository-code: "https://github.com/RoyIshan/phd-hunter"
+    license: MIT

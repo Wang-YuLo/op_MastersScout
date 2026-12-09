@@ -1,0 +1,189 @@
+{
+  "_comment": "Search settings for scripts/scan.py. /masters-scout setup writes config/search.json from your profile; this file shows the shape. Everything here is yours to edit, then run: python3 scripts/scan.py --rescore",
+  "queries": [
+    "data science",
+    "environmental data science",
+    "geoinformatics",
+    "remote sensing",
+    "applied statistics",
+    "machine learning",
+    "earth observation",
+    "environmental informatics"
+  ],
+  "candidate_languages": [
+    "English",
+    "Spanish"
+  ],
+  "applicant_category": "non-eu",
+  "english_scores": {
+    "IELTS": 7.0,
+    "TOEFL": 0
+  },
+  "has_gre": false,
+  "budget": {
+    "max_tuition_eur_per_year": 12000,
+    "no_tuition_bonus": 6
+  },
+  "fx_to_eur": {
+    "_note": "Approximate rates for comparing tuition with the budget only. Update them; never quote them as exact.",
+    "EUR": 1,
+    "GBP": 1.17,
+    "USD": 0.92,
+    "CHF": 1.06,
+    "SEK": 0.088,
+    "DKK": 0.134,
+    "NOK": 0.085,
+    "CAD": 0.67,
+    "AUD": 0.6
+  },
+  "sources": {
+    "daad": {
+      "enabled": true,
+      "pages": 2,
+      "note": "Germany: DAAD International Programmes database, master's only. Each query is searched; 50 results a page."
+    },
+    "erasmus_mundus": {
+      "enabled": true,
+      "pages": 10,
+      "note": "Europe: every running Erasmus Mundus Joint Master (about 200). Walked as one feed and scored locally."
+    },
+    "watchlist": {
+      "enabled": true,
+      "note": "Programme pages you add yourself (python3 scripts/ops.py watch --url ...). Read on every scan; deadlines are taken from the page. This is how the UK, the US and countries without a database are covered."
+    }
+  },
+  "watchlist": [
+    {
+      "url": "https://www.example-university.nl/en/masters/data-science",
+      "title": "MSc Data Science",
+      "org": "Example University",
+      "country": "Netherlands",
+      "category": "non-eu",
+      "note": "example entry: replace"
+    },
+    {
+      "url": "https://grad.example-state.edu/programs/ms-environmental-data-science",
+      "title": "MS Environmental Data Science",
+      "org": "Example State University",
+      "country": "United States",
+      "note": "example entry: replace"
+    }
+  ],
+  "degree_include": [
+    "\\bmaster",
+    "\\bm\\.?sc\\b",
+    "\\bm\\.?s\\.?\\b",
+    "\\bm\\.?eng\\b",
+    "\\bmphil\\b",
+    "\\bmres\\b"
+  ],
+  "degree_exclude": [
+    "\\bbachelor",
+    "\\bb\\.?sc\\b",
+    "\\bph\\.?d\\b",
+    "\\bdoctora",
+    "\\bcertificate\\b",
+    "\\bsummer school\\b",
+    "\\bshort course\\b",
+    "\\bmba\\b",
+    "\\bexecutive\\b",
+    "\\bonline\\b"
+  ],
+  "weights": {
+    "strong": {
+      "points": 14,
+      "terms": [
+        "data science",
+        "environmental data",
+        "remote sensing",
+        "earth observation",
+        "geoinformatic",
+        "spatial data",
+        "environmental informatic",
+        "geospatial"
+      ]
+    },
+    "medium": {
+      "points": 7,
+      "terms": [
+        "machine learning",
+        "statistic",
+        "climate",
+        "environment",
+        "ecolog",
+        "gis",
+        "data analytic",
+        "sustainab",
+        "computational",
+        "modelling",
+        "modeling"
+      ]
+    },
+    "weak": {
+      "points": 3,
+      "terms": [
+        "data",
+        "science",
+        "engineering",
+        "informatics",
+        "analytics",
+        "earth"
+      ]
+    },
+    "negative": {
+      "points": -12,
+      "terms": [
+        "nursing",
+        "dentist",
+        "pharmac",
+        "law ",
+        "theolog",
+        "music",
+        "fine art",
+        "architect",
+        "journalis",
+        "tourism",
+        "hospitality",
+        "fashion",
+        "veterinar",
+        "accounting",
+        "marketing",
+        "human resource",
+        "translation",
+        "literature",
+        "philosoph",
+        "dance",
+        "theatre",
+        "sport management",
+        "real estate",
+        "logistics",
+        "medicine",
+        "surgery",
+        "midwife",
+        "education studies",
+        "linguistics",
+        "art history",
+        "musicolog",
+        "public health"
+      ]
+    }
+  },
+  "country_bonus": {
+    "Netherlands": 6,
+    "Germany": 5,
+    "Sweden": 5,
+    "Denmark": 4,
+    "Canada": 4,
+    "Finland": 3,
+    "Europe (joint degree)": 4,
+    "United States": 2,
+    "United Kingdom": 1
+  },
+  "excluded_countries": [],
+  "urgent_days": 21,
+  "min_score_to_keep": 15,
+  "batch": {
+    "cli": "claude",
+    "workers": 3
+  }
+}

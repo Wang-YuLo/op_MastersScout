@@ -1,0 +1,76 @@
+# Example profile for a fictional candidate. /masters-scout setup writes your own
+# to profile/profile.yml from your documents. To do it by hand, copy this file
+# there and replace every value.
+#
+# Rule for this file: facts only. Anything you are not sure of is written as
+# CONFIRM, never guessed. Eligibility verdicts depend on it.
+
+candidate:
+  name: Alex Example
+  email: alex@example.org
+  phone: "+00 000 000 000"
+  links: [linkedin.com/in/alex-example, github.com/alex-example]
+  location: Valparaíso, Chile
+  bachelor:
+    title: BSc Environmental Science
+    university: University of Example
+    country: Chile
+    graduation: "2026-12"          # expected or actual
+    grade: "6.1 / 7.0"             # as written on the transcript, with its scale
+    rank: CONFIRM                  # class rank or percentile, if the university issues one
+    credits_total: 240             # with the unit below
+    credit_unit: SCT (Chilean credits; 1 SCT is close to 1 ECTS)
+    language_of_instruction: Spanish
+  other_degrees: []
+  languages:
+    Spanish: native
+    English: C1
+  tests:
+    IELTS: "7.0 overall, no band below 6.5 (taken 2026-10; valid to 2028-10)"
+    TOEFL: none
+    GRE: none                      # "planned YYYY-MM" if booked
+  work_experience_months: 14
+
+eligibility:
+  nationality: Chilean
+  applicant_category: non-eu       # non-eu or eu: decides fee status and which deadline applies
+  residence_permits: none
+  # Some scholarships and fee rules look at where you lived recently.
+  countries_lived_in_last_5_years: [Chile]
+  degree_complete_by: "2026-12"    # some programmes need the degree at application, others by enrolment
+  documents_ready: [transcript (Spanish), transcript (English, certified), IELTS report]
+  documents_missing: [degree certificate (after graduation), course descriptions in English]
+
+targets:
+  intake: "2027-09"
+  degree_types: [MSc, MS, MEng]
+  not_wanted: [online-only, part-time, executive, MBA]
+  regions: Europe and North America
+  preferred_countries: [Netherlands, Germany, Sweden, Denmark, Canada]   # ranking weight, not a filter
+  excluded_countries: []
+  length: "1-2 years"
+  thesis: preferred                # required / preferred / not needed
+  after: industry first, PhD possible later
+  budget:
+    max_tuition_eur_per_year: 12000
+    living_funds_eur_total: 20000  # savings, family support, loans already arranged
+    needs_scholarship: partial     # none / partial / full
+  max_applications: 8
+  deal_breakers: []                # e.g. "no programme without a thesis option"
+
+interests:
+  primary_field: Data Science
+  adjacent_fields: [Environmental Data Science, Remote Sensing, Applied Statistics]
+  themes:
+    - Machine learning for environmental monitoring
+    - Spatial statistics and remote sensing data
+  strengths: [field data collection, R, GIS, statistics for ecology]
+  gaps: [linear algebra beyond one course, software engineering, databases]
+
+# Optional: change how much each rubric dimension counts (must sum to 100).
+# Defaults are in reference/rubric.md.
+rubric_weights: {}
+
+narrative:
+  one_liner: Environmental scientist moving into data science to build monitoring tools from satellite and sensor data.
+  career_goal: Data scientist in environmental monitoring or climate risk; open to a PhD after some years in industry.

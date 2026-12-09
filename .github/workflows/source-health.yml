@@ -1,0 +1,51 @@
+name: source health
+
+# Programme databases change their pages. Once a week, fetch one page from every
+# source and open (or update) an issue when a parser has stopped returning results.
+on:
+  schedule:
+    - cron: "23 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    # Opt in: set the repository variable SOURCE_HEALTH to "on" (Settings > Variables).
+    if: vars.SOURCE_HEALTH == 'on'
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+      - name: Check every source
+        run: |
+          # Example files stand in for a profile so only the source lines matter.
+          mkdir -p config
+          cp templates/profile.example.yml profile/profile.yml
+          cp templates/cv.example.md profile/cv.md
+          cp templates/courses.example.md profile/courses.md
+          cp templates/voice.example.md profile/voice.md
+          cp templates/search.example.json config/search.json
+          python3 scripts/doctor.py --online | tee doctor.txt || true
+          grep '^\[FAIL\] source ' doctor.txt > broken.txt || true
+          cat broken.txt
+      - name: Open or update the issue
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ ! -s broken.txt ]; then
+            echo "All sources returned results."
+            exit 0
+          fi
+          gh label create source-health --description "A source parser stopped returning results" --force
+          body=$(printf 'The weekly check ran on %s and these sources returned nothing:\n\n```\n%s\n```\n\nA source that used to work and now returns 0 results has usually changed its page layout. See docs/ADDING_A_SOURCE.md for how a parser is written.\n' "$(date -u +%F)" "$(cat broken.txt)")
+          existing=$(gh issue list --label source-health --state open --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body "$body"
+          else
+            gh issue create --title "Source parser check failed" --label source-health --body "$body"
+          fi
