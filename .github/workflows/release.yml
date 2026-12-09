@@ -1,0 +1,30 @@
+name: Auto Release
+
+on:
+  push:
+    tags:
+      - 'v*' # 只要推送 v 開頭的 Tag（如 v1.0.0）就會自動觸發
+
+permissions:
+  contents: write # 必須開啟寫入權限，Actions 才能建立 Release
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 取得程式碼
+        uses: actions/checkout@v4
+
+      # --- 這裡可依需求插入「編譯、測試或打包」步驟 ---
+      # 例如：
+      # - name: 打包專案
+      #   run: npm ci && npm run build
+
+      - name: 自動建立 GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true # 自動根據 Commit 產生更新說明
+          # 若上面有編譯出執行檔或壓縮包，可取消註解並指定路徑自動夾帶上傳：
+          # files: |
+          #   dist/app.zip
+          #   dist/app.exe
