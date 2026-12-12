@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: 取得程式碼
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6.0.3
 
       # --- 這裡可依需求插入「編譯、測試或打包」步驟 ---
       # 例如：
