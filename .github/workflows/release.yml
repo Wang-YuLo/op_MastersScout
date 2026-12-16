@@ -21,7 +21,7 @@ jobs:
       #   run: npm ci && npm run build
 
       - name: 自動建立 GitHub Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           generate_release_notes: true # 自動根據 Commit 產生更新說明
           # 若上面有編譯出執行檔或壓縮包，可取消註解並指定路徑自動夾帶上傳：
